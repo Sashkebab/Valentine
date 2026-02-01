@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --pink: #ff69b4;
+            --dark-pink: #d81b60;
+            --soft-pink: #ffc0cb;
+            --heart-red: #ff0000;
+        }
+
+        body {
+            background-color: var(--soft-pink);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--heart-red);
+            font-size: 40px;
+            user-select: none;
+            filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.4));
+            animation: float 5s linear infinite;
+            z-index: -1;
+            opacity: 0.9;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg) scale(1); opacity: 0.9; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.5); opacity: 0.2; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border: 8px solid var(--pink);
+            text-align: center;
+            max-width: 650px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        #gif-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            min-height: 250px;
+        }
+
+        img {
+            max-width: 260px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border: 4px solid white;
+        }
+
+        h1 {
+            color: var(--dark-pink);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+        }
+
+        #yes-btn { background-color: #4caf50; box-shadow: 0 6px #2e7d32; }
+        #no-btn { background-color: #f44336; box-shadow: 0 6px #c62828; }
+
+        button:active { transform: translateY(4px); box-shadow: 0 2px #222; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="text-header">Will you be my Valentine?</h1>
+        
+        <div id="gif-container">
+            <img id="display-gif" src="wow.gif" alt="Wow">
+        </div>
+
+        <div class="btn-group" id="buttons">
+            <button id="yes-btn">YES</button>
+            <button id="no-btn">NO</button>
+        </div>
+    </div>
+
+    <audio id="audio-yay" src="cartoon-yay-140921.mp3"></audio>
+    <audio id="audio-romantic" src="romantic-acoustic-guitar-3-433551.mp3"></audio>
+    <audio id="audio-aww" src="aww-cute-reaction-6208.mp3"></audio>
+    <audio id="audio-meow" src="cat-meow-401729.mp3"></audio>
+    <audio id="audio-iloveyou" src="i-love-you-430421.mp3"></audio>
+
+    <script>
+        const displayGif = document.getElementById('display-gif');
+        const container = document.getElementById('gif-container');
+        const header = document.getElementById('text-header');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const btnGroup = document.getElementById('buttons');
+        
+        const audioYay = document.getElementById('audio-yay');
+        const audioRomantic = document.getElementById('audio-romantic');
+        const audioAww = document.getElementById('audio-aww');
+        const audioMeow = document.getElementById('audio-meow');
+        const audioILoveYou = document.getElementById('audio-iloveyou');
+
+        let noCount = 0;
+        const noSequence = ["huh-cat.gif", "bunny-huh.gif", "cat.gif"];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const heartShapes = ['❤️', '💖', '💝', '💕'];
+            heart.innerHTML = heartShapes[Math.floor(Math.random() * heartShapes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 30 + 30) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 250);
+
+        // YES Button Click Logic
+        yesBtn.addEventListener('click', () => {
+            header.innerText = "YAY! I LOAF YOU! ❤️";
+            
+            // Start initial sounds
+            audioYay.play();
+            audioRomantic.play();
+
+            // Set up the timed sequence
+            setTimeout(() => {
+                audioMeow.play();
+            }, 2000); // 2 seconds delay
+
+            setTimeout(() => {
+                audioILoveYou.play();
+            }, 4000); // 4 seconds delay (2s after meow)
+
+            container.innerHTML = `
+                <img src="cat-love.gif">
+                <img src="plink-cat-luna-cat.gif">
+            `;
+            btnGroup.style.display = 'none';
+        });
+
+        // NO Button Click Logic
+        noBtn.addEventListener('click', () => {
+            audioAww.currentTime = 0;
+            audioAww.play();
+
+            if (noCount < noSequence.length) {
+                displayGif.src = noSequence[noCount];
+                noCount++;
+            } else {
+                displayGif.src = "cat.gif";
+            }
+            
+            let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 15) + 'px';
+            yesBtn.style.padding = (currentSize + 10) + 'px ' + (currentSize * 2.5) + 'px';
+        });
+    </script>
+</body>
+</html>
